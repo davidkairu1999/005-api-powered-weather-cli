@@ -1,0 +1,58 @@
+PROJECT 005 — ACTUAL INSTALLED CLI / SYNTHETIC FIXTURE DEMONSTRATION
+Weather values are fabricated educational fixtures, NOT live weather.
+Timestamps are assigned at demonstration time; no API requests are made.
+
+$ weather-cli current --city Nairobi --country KE --cache-dir <demo-cache> --offline
+Location: Nairobi, Nairobi County, Kenya (-1.2833, 36.8167)
+Conditions: Partly cloudy (code 2)
+Temperature: 23.5 °C
+Feels like: 24.1 °C
+Relative humidity: 60%
+Wind: 12.3 km/h
+Weather valid at: 2026-12-01T16:23:00+00:00
+Retrieved at: 2026-12-01T16:23:09.658571+00:00
+Source: cache; location: cache; units: metric
+Data: model-derived current conditions; not direct station observations
+Attribution (weather): Open-Meteo — https://open-meteo.com/
+Attribution (license): CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+Attribution (geocoding): GeoNames — https://www.geonames.org/
+Attribution (changes): Selected fields, normalized UTC timestamps and formatted descriptions.
+
+$ python -m weather_cli current --city Nairobi --country KE --cache-dir <demo-cache> --offline --format json
+{
+  "location": {
+    "name": "Nairobi",
+    "latitude": -1.2833,
+    "longitude": 36.8167,
+    "region": "Nairobi County",
+    "country": "Kenya",
+    "country_code": "KE"
+  },
+  "weather": {
+    "temperature": 23.5,
+    "apparent_temperature": 24.1,
+    "relative_humidity": 60.0,
+    "wind_speed": 12.3,
+    "weather_code": 2,
+    "condition": "Partly cloudy",
+    "valid_at": "2026-12-01T16:23:00+00:00"
+  },
+  "units": {
+    "system": "metric",
+    "temperature": "°C",
+    "wind_speed": "km/h",
+    "relative_humidity": "%"
+  },
+  "retrieved_at": "2026-12-01T16:23:09.658571+00:00",
+  "source": "cache",
+  "location_source": "cache",
+  "data_kind": "model-derived current conditions; not direct station observations",
+  "attribution": {
+    "weather": "Open-Meteo — https://open-meteo.com/",
+    "license": "CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/",
+    "geocoding": "GeoNames — https://www.geonames.org/",
+    "changes": "Selected fields, normalized UTC timestamps and formatted descriptions."
+  }
+}
+
+Verified: console + module entry points; text/JSON agree; cached synthetic data.
