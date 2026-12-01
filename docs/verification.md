@@ -75,7 +75,10 @@ No live weather is embedded in the promotional portfolio.
 
 ## Publication evidence
 
-See [project-report.md](project-report.md) for commit-specific Actions, portfolio,
-and index evidence. CI uploads coverage files, package artifacts and its actual
+Application CI [run 46691054733](https://github.com/davidkairu1999/005-api-powered-weather-cli/actions/runs/46691054733)
+succeeded for implementation commit `1925366cb23f48cea69149a090de7a35884cfbc8`,
+with the same 207 passing tests and coverage totals on Linux Python 3.12.
+See [project-report.md](project-report.md) for commit-specific portfolio and index
+evidence, successful deployment and actual live verification. CI uploads coverage files, package artifacts and its actual
 synthetic wheel-demo transcript. Personal documentation review, walkthrough and
 independent work remain pending.

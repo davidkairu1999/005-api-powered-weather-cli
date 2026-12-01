@@ -5,10 +5,10 @@ evidence bank; no document or résumé has been sent to another service.
 
 ## Mission status
 
-Implementation and local verification passed. GitHub publication, matching CI,
-portfolio deployment and master-index synchronization are pending at this initial
-report revision. The final evidence revision records their actual outcomes.
-Personal learning remains pending; this project is not Completed.
+**PASS — Implemented.** Implementation, local quality checks, public publication,
+matching GitHub Actions, portfolio deployment/live verification, and master-index
+synchronization all passed. There are no remaining publication blockers. Personal
+learning remains pending; this project is not Completed.
 
 ## Authorization and workspace
 
@@ -64,6 +64,45 @@ produce matching offline reports. The separate live Boston-coordinate smoke test
 succeeded at 16:15 UTC on 2026-12-01; live geocoding and imperial responses were not
 smoke tested. CI never depends on live weather API availability.
 
+## Verified publication and synchronization
+
+| Target | Verified commit / result |
+|---|---|
+| Application implementation | `1925366cb23f48cea69149a090de7a35884cfbc8` on public `main` |
+| Application CI | [Python quality and package verification, run 46691054733](https://github.com/davidkairu1999/005-api-powered-weather-cli/actions/runs/46691054733), success for that exact implementation SHA |
+| Portfolio | `e80ab6d013da7a6ce412821abbf46fac8bfe2ccb` |
+| Portfolio deployment | [Validate and deploy portfolio, run 46691490032](https://github.com/davidkairu1999/davidkairu1999.github.io/actions/runs/46691490032), validation and deployment success for that exact portfolio SHA |
+| Master index | `5aec6d23ea15cc00481083a22f26f4d7ec624637`, remote `main` and README verified |
+
+This final report is an evidence-only follow-up to the implementation commit. The
+same application CI workflow also runs for this report revision; its immutable
+run and final SHA are included in the session's final delivery. The code,
+configuration, tests and captured demonstration match the validated implementation.
+
+All six requested portfolio commands passed: `npm ci`, `npm run lint`,
+`npm run typecheck`, `npm test` (73 tests), `npm run build`, and `npm run test:e2e`
+(20 browser/accessibility tests). The existing repository-local Node 24.22.3
+runtime was used. The only portfolio changes are the existing Project 005
+progress update and `public/demos/project-005-terminal.png`.
+
+Live browser verification at `2026-12-01T16:29:40.243Z` confirmed:
+
+- [The live portfolio](https://davidkairu1999.github.io/#project100) returned HTTP 200;
+  search for 005 exposed its Implemented status and actual test/architecture evidence.
+- The Project 005 source link resolved to the authorized public repository with HTTP 200.
+- The demonstration image loaded with HTTP 200 and matched the captured file's
+  SHA-256: `1a5f9416c3a0be71e074318a5b6bfc0c8ee0bcba06b064829d2b110db5f179de`.
+- No browser errors or weather API requests were observed. All three learning
+  flags remain false and the displayed completion count remains `0 / 100`.
+
+The [remote master README](https://github.com/davidkairu1999/project100-index#readme)
+was fetched through GitHub and matched the committed local README byte-for-byte.
+Only row 005 changed from Planned to Implemented with the verified source link.
+The 100 original project IDs, titles, levels and ordering, all other rows, and
+Completed count were preserved. An initial local verification helper accidentally
+included the level-summary table's numeric rows; correcting its selection to
+three-digit project IDs confirmed all 100 records. No curriculum repair was needed.
+
 ## Architecture and learning evidence
 
 [architecture.md](architecture.md) explains client/server communication, HTTP,
@@ -83,8 +122,8 @@ Built and published a Python weather CLI with validated HTTPS API integration,
 bounded retries, atomic local caching and offline support; verified 207 mocked
 tests with 97.61% statement and 96.43% branch coverage and automated package checks.
 
-This bullet describes implementation evidence, not independently demonstrated
-mastery; publication wording becomes usable only after publication is verified.
+This draft describes verified implementation and publication evidence. Personal
+mastery and independent practice have not been claimed or verified.
 
 ## Limitations and scope protection
 
